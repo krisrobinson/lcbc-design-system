@@ -1,0 +1,108 @@
+<!-- @dsCard group="Components" title="Website UI Kit" subtitle="Assembled homepage — hero, booking bar, fleet, activities, tickets, sunset CTA" w="1440" h="1400" -->
+<!doctype html>
+<html><head>
+<meta charset="utf-8">
+<title>Lake Chelan Boat Co.</title>
+<link rel="stylesheet" href="../../colors_and_type.css">
+<style>
+  body{margin:0;background:#fff;font-family:var(--font-body);color:#101828}
+  .booking-wrap{position:relative;margin-top:-51px;z-index:3}
+  .reviews{display:flex;gap:32px;align-items:center;justify-content:center;margin:80px auto 0;max-width:780px}
+  .reviews .stars{display:flex;gap:6px;color:#E3A02B;font-size:28px}
+  .reviews h3{margin:0;font-family:var(--font-display);text-transform:uppercase;font-size:24px;letter-spacing:.04em;line-height:1.2;max-width:380px}
+  .reviews .reviews-num{font-family:var(--font-display);font-size:32px;color:#101828;text-align:center}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:1280px;margin:0 auto;padding:0 80px}
+  .stehekin-section{background:linear-gradient(180deg,#EAF1F5 0%,#FFFFFF 100%);padding:80px 0;position:relative;overflow:hidden}
+  .stehekin-section::before{content:"";position:absolute;inset:auto 0 0 0;height:240px;background:url(assets/activity-stehekin.png) center/cover;opacity:.10;filter:saturate(.6)}
+  .stehekin-section>*{position:relative}
+  .stehekin-section .grid-3{padding:0 80px}
+  .footer-cta{background:linear-gradient(180deg,#C9B6CE 0%,#F4D58D 45%,#EC8B6A 100%);color:#fff;padding:96px 80px;text-align:center;position:relative}
+  .footer-cta h2{font-family:var(--font-display);text-transform:uppercase;font-size:48px;margin:0 0 12px;letter-spacing:.04em;color:#fff;text-shadow:0 2px 12px rgba(81,28,16,.25)}
+  .footer-cta p{font-size:18px;max-width:520px;margin:0 auto 28px;color:#fff;text-shadow:0 1px 8px rgba(81,28,16,.25)}
+  .footer-cta .btn{background:#0E8CC4;color:#fff;padding:16px 32px;border-radius:10px;display:inline-flex;gap:11px;align-items:center;font-family:var(--font-display);font-size:24px;text-transform:uppercase;text-decoration:none;letter-spacing:.04em;box-shadow:0 6px 20px -6px rgba(27,74,99,.5)}
+  body { padding-bottom: 0; }
+</style>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head><body>
+<div id="root"></div>
+<script type="text/babel" src="Header.jsx"></script>
+<script type="text/babel" src="Hero.jsx"></script>
+<script type="text/babel" src="BookingBar.jsx"></script>
+<script type="text/babel" src="SectionHeader.jsx"></script>
+<script type="text/babel" src="FleetCard.jsx"></script>
+<script type="text/babel" src="ActivityCard.jsx"></script>
+<script type="text/babel" src="TicketRow.jsx"></script>
+<script type="text/babel" src="Footer.jsx"></script>
+<script type="text/babel">
+  function App() {
+    React.useEffect(() => { lucide.createIcons(); });
+    const fleet = [
+      { name: "Lady\u00a0\u00a0of the\u00a0\u00a0Lake", color: "#0A2926", img: "assets/boat-lady-of-the-lake-white.png", italic: false,
+        copy: "Cruise Speed:    15 mph\nTrip time:       4 hr / one-way\nCapacity:        110 Passengers\nOperates:        Year Round" },
+      { name: "Lady\u00a0Express", color: "#175CD3", img: "assets/boat-lady-express-white.png", italic: true,
+        copy: "Cruise Speed:    28 mph\nTrip time:       2.5 hr / one-way\nCapacity:        110 Passengers\nOperates:        Year Round" },
+      { name: "Lady\u00a0Liberty", color: "#3F82A6", img: "assets/boat-lady-of-the-lake-white.png", italic: true,
+        copy: "Cruise Speed:    45 mph\nTrip time:       70 min / one-way\nCapacity:        40 Passengers\nOperates:        May–September" },
+    ];
+    const activities = [
+      { title: "Rainbow Falls Tour", blurb: "Take this tour during your layover in Stehekin. Your guide narrates the Stehekin Road and stops at the 312-foot Rainbow Falls.", img: "assets/activity-rainbow-falls.png" },
+      { title: "Stehekin Pastry Co.", blurb: "A classic stop on every Stehekin layover — fresh pastries, sandwiches and coffee in the orchards.", img: "assets/activity-falls-detail.png" },
+      { title: "Heart of the Cascades Tour", blurb: "An extended bus tour deep into the Stehekin valley, along the river and through the orchards.", img: "assets/activity-stehekin.png" },
+    ];
+    const tickets = [
+      { boat: "Lady\u00a0\u00a0of the\u00a0\u00a0Lake", color: "#0A2926", img: "assets/boat-lady-of-the-lake-white.png", italic: false,
+        layover: "3 hr Layover in Stehekin", route: "Uplake & downlake on Lady of the Lake", price: "$50" },
+      { boat: "Lady\u00a0Express", color: "#175CD3", img: "assets/boat-lady-express-white.png", italic: true,
+        layover: "4.5 hr Layover in Stehekin", route: "Uplake on Lady Express · Downlake on Lady Liberty", price: "$92" },
+      { boat: "Lady\u00a0Liberty", color: "#3F82A6", img: "assets/boat-lady-of-the-lake-white.png", italic: true,
+        layover: "1.5 hr Layover in Stehekin", route: "Uplake & downlake on Lady Liberty", price: "$98" },
+    ];
+    return (<>
+      <Header variant="white" />
+      <Hero />
+      <div className="booking-wrap"><BookingBar /></div>
+
+      <div className="reviews">
+        <div>
+          <div className="stars">★★★★★</div>
+          <div className="reviews-num">366 Reviews</div>
+        </div>
+        <img src="assets/tripadvisor-2023.png" style={{ width: 110, height: 110 }} />
+        <h3>Awarded Trip Advisors 2023 Travelers' Choice</h3>
+      </div>
+
+      <SectionHeader eyebrow="OUR FLEET" title="MEET THE LADIES" />
+      <div className="grid-3">{fleet.map((f, i) => <FleetCard key={i} {...f} />)}</div>
+
+      <div style={{ height: 80 }}></div>
+
+      <div className="stehekin-section">
+        <SectionHeader kicker="EXPERIENCE THE NORTH CASCADES" title="ALL ABOUT STEHEKIN" />
+        <div className="grid-3">{activities.map((a, i) => <ActivityCard key={i} {...a} />)}</div>
+      </div>
+
+      <SectionHeader eyebrow="COMBO TICKET PACKAGES" title="FIND YOUR FERRY TICKET" />
+      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 80px", display: "flex", flexDirection: "column", gap: 16 }}>
+        {tickets.map((t, i) => <TicketRow key={i} {...t} />)}
+      </div>
+
+      <div style={{ height: 80 }}></div>
+
+      <div className="footer-cta">
+        <h2>READY TO GET ON THE WATER?</h2>
+        <p>The North Cascades are waiting. Book your seat on the next ferry uplake.</p>
+        <a href="#" className="btn">
+          <i data-lucide="ticket" style={{ width: 28, height: 28, strokeWidth: 2.2 }}></i>
+          BOOK NOW
+        </a>
+      </div>
+
+      <Footer />
+    </>);
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body></html>
